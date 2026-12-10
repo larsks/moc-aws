@@ -52,3 +52,21 @@ resource "aws_route53_record" "hcp_int_wildcard" {
   ttl     = 300
   records = [var.hcp_int_ip]
 }
+
+module "cert_manager_policy" {
+  source             = "../iam-policy/cert-manager-route53"
+  zone_arn           = var.zone_arn
+  cluster_subdomain  = "${local.dns_label}.massopen.cloud"
+  policy_name        = "cert-manager-${replace(local.dns_label, ".", "-")}-massopen-cloud"
+  policy_description = "modify records in ${local.dns_label}.massopen.cloud for dns01 challenges."
+}
+
+module "openshift_oidc" {
+  source                       = "../openshift-oidc"
+  cluster_name                 = local.dns_label
+  oidc_bucket_domain_name      = var.oidc_bucket_domain_name
+  cert_manager_policy_arn      = module.cert_manager_policy.policy_arn
+  eso_readable_secret_prefixes = var.eso_readable_secret_prefixes
+  eso_writable_secret_prefixes = var.eso_writable_secret_prefixes
+  service_account_roles        = var.service_account_roles
+}
