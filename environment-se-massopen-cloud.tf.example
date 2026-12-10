@@ -1,0 +1,52 @@
+# Example only -- not a live configuration.
+#
+# This sketches what describing the existing se.massopen.cloud environment
+# would look like with the modules/openshift-environment module, using the
+# real IPs currently hand-written for se-prod-hub (hub) and se-core
+# (standalone) across hosted-zones.tf, cert-manager-policies.tf, and main.tf.
+#
+# It is named *.tf.example, not *.tf, so OpenTofu ignores it: se.massopen.cloud
+# is an existing environment, and per the module's design this module targets
+# new environments only (e.g. se-dev). Migrating se-prod-hub/se-core into it
+# is a deliberate, separate future change -- not something to do by renaming
+# this file -- because each cluster's identity (OIDC issuer path, Secrets
+# Manager prefix, IAM role names) becomes "<cluster>.se" under this module,
+# which differs from their current flat names ("se-prod-hub", "se-core") and
+# would mean recreating their OIDC providers.
+
+module "se" {
+  source                  = "./modules/openshift-environment"
+  name                    = "se"
+  oidc_bucket_domain_name = aws_s3_bucket.oac_oidc.bucket_regional_domain_name
+  parent_zone_id          = aws_route53_zone.this["massopen.cloud"].zone_id
+
+  # se-prod-hub today. Offers HyperShift control planes (hcp_ip/hcp_int_ip
+  # set), which is what would let a "hosted" entry below exist.
+  hub = {
+    api_ip     = "10.20.33.11"
+    apps_ip    = "10.20.33.12"
+    hcp_ip     = "10.20.33.10"
+    hcp_int_ip = "10.20.33.10"
+    s3_ip      = "172.30.0.53"
+  }
+
+  clusters = {
+    # se-core today: a standalone cluster for the SE clusters' Tang servers.
+    # It has no s3 proxy, so s3_ip is omitted.
+    core = {
+      role    = "standalone"
+      api_ip  = "10.20.35.11"
+      apps_ip = "10.20.35.12"
+    }
+
+    # Illustrative only: se-prod-hub has no HyperShift-hosted clusters today.
+    # If/when one is added, it would look like this -- note it needs no
+    # IPs of its own beyond api/apps; its oauth/konnectivity/ignition names
+    # resolve through the hub's hcp/hcp-int wildcards above.
+    # workload0 = {
+    #   role    = "hosted"
+    #   api_ip  = "10.20.33.20"
+    #   apps_ip = "10.20.33.21"
+    # }
+  }
+}
