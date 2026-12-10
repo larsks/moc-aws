@@ -7,7 +7,7 @@ No requirements.
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_aws"></a> [aws](#provider\_aws) | n/a |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
 
 ## Modules
 
@@ -54,4 +54,7 @@ No requirements.
 | <a name="output_cert_manager_role_arn"></a> [cert\_manager\_role\_arn](#output\_cert\_manager\_role\_arn) | ARN of this cluster's cert-manager IAM role. |
 | <a name="output_dns_label"></a> [dns\_label](#output\_dns\_label) | The derived DNS label (e.g. "hub.se-dev" or "workload0.se-dev"), used as this cluster's identity elsewhere (OIDC issuer path, Secrets Manager prefix). |
 | <a name="output_eso_role_arn"></a> [eso\_role\_arn](#output\_eso\_role\_arn) | ARN of this cluster's ESO IAM role. |
+| <a name="output_oidc_issuer_url"></a> [oidc\_issuer\_url](#output\_oidc\_issuer\_url) | This cluster's OIDC issuer URL (the S3 path used as its serviceAccountIssuer). |
+| <a name="output_secret_arn"></a> [secret\_arn](#output\_secret\_arn) | ARN of the Secrets Manager secret containing this cluster's OIDC configuration. |
+| <a name="output_service_account_role_arns"></a> [service\_account\_role\_arns](#output\_service\_account\_role\_arns) | Map of this cluster's service\_account\_roles keys to the ARN of the IAM role created for each. |
 <!-- END_TF_DOCS -->

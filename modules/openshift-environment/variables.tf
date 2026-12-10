@@ -60,4 +60,9 @@ variable "clusters" {
     condition     = alltrue([for c in values(var.clusters) : contains(["hosted", "standalone"], c.role)])
     error_message = "clusters[*].role must be \"hosted\" or \"standalone\"."
   }
+
+  validation {
+    condition     = !contains(keys(var.clusters), "hub")
+    error_message = "clusters cannot use the key \"hub\" -- it is reserved for the environment's hub cluster and would silently override it."
+  }
 }
