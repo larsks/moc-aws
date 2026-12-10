@@ -1,5 +1,5 @@
 locals {
-  dns_label = var.cluster_name == "hub" ? "hub.${var.environment_name}" : "${var.cluster_name}.${var.environment_name}"
+  dns_label = "${var.cluster_name}.${var.environment_name}"
 }
 
 resource "aws_route53_record" "api" {

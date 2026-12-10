@@ -55,6 +55,11 @@ variable "s3_ip" {
   type        = string
   description = "Object-storage proxy VIP. Omit (null) if this cluster runs no object-storage proxy."
   default     = null
+
+  validation {
+    condition     = var.s3_ip == null || var.s3_ip != ""
+    error_message = "s3_ip must be null (omitted) to skip the s3 record, not an empty string."
+  }
 }
 
 variable "hcp_ip" {

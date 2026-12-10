@@ -65,4 +65,11 @@ variable "clusters" {
     condition     = !contains(keys(var.clusters), "hub")
     error_message = "clusters cannot use the key \"hub\" -- it is reserved for the environment's hub cluster and would silently override it."
   }
+
+  validation {
+    condition = alltrue([
+      for name, cfg in var.clusters : cfg.role != "hosted" || (var.hub.hcp_ip != null && var.hub.hcp_int_ip != null)
+    ])
+    error_message = "One or more clusters[*] has role = \"hosted\", but hub.hcp_ip/hub.hcp_int_ip are not both set."
+  }
 }
