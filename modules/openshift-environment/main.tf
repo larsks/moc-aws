@@ -58,11 +58,3 @@ module "cluster" {
   service_account_roles        = each.value.service_account_roles
 }
 
-check "hosted_clusters_need_hub_hcp" {
-  assert {
-    condition = (length([for name, cfg in var.clusters : name if cfg.role == "hosted"]) == 0 ||
-      (var.hub.hcp_ip != null && var.hub.hcp_int_ip != null)
-    )
-    error_message = "One or more clusters[*] has role = \"hosted\", but hub.hcp_ip/hub.hcp_int_ip are not both set."
-  }
-}

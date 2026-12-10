@@ -1,5 +1,13 @@
 output "zone_id" {
   value = aws_route53_zone.this.zone_id
+
+  precondition {
+    condition = (
+      length([for name, cfg in var.clusters : name if cfg.role == "hosted"]) == 0 ||
+      (var.hub.hcp_ip != null && var.hub.hcp_int_ip != null)
+    )
+    error_message = "One or more clusters[*] has role = \"hosted\", but hub.hcp_ip/hub.hcp_int_ip are not both set."
+  }
 }
 
 output "zone_arn" {
