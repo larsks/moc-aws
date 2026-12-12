@@ -1,7 +1,7 @@
 locals {
   zone_records_massopen_cloud = [
     { name = "massopen.cloud", type = "A", ttl = 120, records = ["35.212.83.123"] },
-    { name = "massopen.cloud", type = "MX", ttl = 300, records = ["10 mx10.antispam.mailspamprotection.com.", "20 mx20.antispam.mailspamprotection.com.", "30 mx30.antispam.mailspamprotection.com."] },
+    { name = "massopen.cloud", type = "MX", ttl = 300, records = ["10 mx10.antispam.mailspamprotection.com", "20 mx20.antispam.mailspamprotection.com", "30 mx30.antispam.mailspamprotection.com"] },
     { name = "massopen.cloud", type = "TXT", ttl = 120, records = ["v=spf1 +a +mx include:massopen.cloud.spf.auto.dnssmarthost.net ~all"] },
     { name = "massopen.cloud", type = "CAA", ttl = 120, records = ["0 issue \"amazon.com\"", "0 issue \"godaddy.com\"", "0 issue \"letsencrypt.org\""] },
     { name = "_dmarc.massopen.cloud", type = "TXT", ttl = 120, records = ["v=DMARC1; p=reject; sp=reject; rua=mailto:contact@massopen.cloud; ruf=mailto:contact@massopen.cloud; rf=afrf; pct=100; ri=86400"] },
@@ -40,11 +40,11 @@ locals {
     { name = "fw.net.massopen.cloud", type = "A", ttl = 120, records = ["129.10.5.1"] },
     { name = "fw1.net.massopen.cloud", type = "A", ttl = 120, records = ["129.10.5.2"] },
     { name = "fw2.net.massopen.cloud", type = "A", ttl = 120, records = ["129.10.5.3"] },
-    { name = "ntp.massopen.cloud", type = "CNAME", ttl = 300, records = ["time.massopen.cloud."] },
+    { name = "ntp.massopen.cloud", type = "CNAME", ttl = 300, records = ["time.massopen.cloud"] },
     { name = "docs.oac.massopen.cloud", type = "CNAME", ttl = 0, records = ["cci-moc.github.io."] },
     { name = "ops-docs.massopen.cloud", type = "CNAME", ttl = 0, records = ["cci-moc.github.io."] },
     { name = "osticket.massopen.cloud", type = "CNAME", ttl = 120, records = ["dl.supportsystem.com."] },
-    { name = "sso.massopen.cloud", type = "CNAME", ttl = 300, records = ["k8s-keycloak-keycloak-da7c2b43d9-1362855976.us-east-1.elb.amazonaws.com."] },
+    { name = "sso.massopen.cloud", type = "CNAME", ttl = 300, records = ["k8s-keycloak-keycloak-da7c2b43d9-1362855976.us-east-1.elb.amazonaws.com"] },
     { name = "_3e553fea7e6e1eccc56ab0a502c8fb2e.sso.massopen.cloud", type = "CNAME", ttl = 300, records = ["_a85b9d125104a75711763e4faeed305a.jkddzztszm.acm-validations.aws."] },
     { name = "status.massopen.cloud", type = "CNAME", ttl = 120, records = ["cci-moc.github.io."] },
     { name = "storage.massopen.cloud", type = "A", ttl = 300, records = ["172.31.0.53"] },
